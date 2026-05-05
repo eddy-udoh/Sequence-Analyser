@@ -76,7 +76,7 @@
    </main>
   </div>
   <script>
-// ============ CODON TABLE ============
+// ============ CODON REFERENCE TABLE  ============
 const CODON_TABLE = {
   'UUU':'Phe','UUC':'Phe','UUA':'Leu','UUG':'Leu','CUU':'Leu','CUC':'Leu','CUA':'Leu','CUG':'Leu',
   'AUU':'Ile','AUC':'Ile','AUA':'Ile','AUG':'Met','GUU':'Val','GUC':'Val','GUA':'Val','GUG':'Val',
@@ -146,7 +146,7 @@ clearBtn.addEventListener('click', () => {
   resultsDiv.innerHTML = '';
 });
 
-// ============ ANALYZE ============
+// ============ ANALYZE SEQUENCE ============
 analyzeBtn.addEventListener('click', () => {
   const raw = seqInput.value.replace(/\s/g,'').toUpperCase();
   if (!raw) return showError('Please enter a sequence first.');
@@ -172,7 +172,7 @@ analyzeBtn.addEventListener('click', () => {
 document.getElementById('sense-btn').addEventListener('click', () => { state.strand = 'sense'; processDNA(); });
 document.getElementById('antisense-btn').addEventListener('click', () => { state.strand = 'antisense'; processDNA(); });
 
-// ============ DETECTION ============
+// ============ SEQUENCE DETECTION ============
 function detectType(seq) {
   const hasT = seq.includes('T');
   const hasU = seq.includes('U');
@@ -185,11 +185,11 @@ function detectType(seq) {
   return 'invalid';
 }
 
-// ============ PROCESS ============
+// ============ PROCESSING ============
 function processDNA() {
   let mRNA;
   if (state.strand === 'sense') {
-    // Non-template: same as mRNA but T→U
+    // Non-template: same as mRNA but T→U 
     mRNA = state.sequence.replace(/T/g, 'U');
   } else {
     // Template: complement then T→U (A→U, T→A, G→C, C→G)
@@ -220,14 +220,14 @@ function runFullPipeline() {
   renderResults();
 }
 
-// ============ RENDER ============
+// ============ RENDER  ============
 function renderResults() {
   resultsDiv.innerHTML = '';
   resultsDiv.classList.remove('hidden');
   
   let stepNum = state.type === 'DNA' ? 3 : 2;
 
-  // Detection Result
+  // Detection Result 
   resultsDiv.innerHTML += buildSection(stepNum++, 'Sequence Detection', `
     <div class="flex items-center gap-3 mb-3">
       <span class="px-3 py-1 rounded-lg text-sm font-bold ${state.type==='DNA'?'bg-cyan-500/20 text-cyan-300':'bg-emerald-500/20 text-emerald-300'}">${state.type} Detected</span>
@@ -242,7 +242,7 @@ function renderResults() {
     </div>
   `);
 
-  // Transcription
+  // Transcription 
   resultsDiv.innerHTML += buildSection(stepNum++, 'Transcription (DNA → mRNA)', `
     <div class="grid md:grid-cols-2 gap-4 mb-3">
       <div class="bg-slate-800/50 rounded-lg p-4">
@@ -255,8 +255,8 @@ function renderResults() {
       </div>
     </div>
     <div class="bg-slate-800/30 rounded-lg p-4 border border-slate-800">
-      <p class="text-sm text-slate-300 leading-relaxed"><i data-lucide="info" class="w-4 h-4 inline text-cyan-400 mr-1"></i> <strong>What is transcription?</strong> Think of DNA as a master recipe book stored safely in a vault (the cell nucleus). Transcription is the process of copying one recipe onto a slip of paper (mRNA) that can be carried out to the kitchen (ribosome) where the protein is actually made.</p>
-      <p class="text-sm text-slate-400 mt-2">${state.type === 'RNA' ? 'Since you provided an RNA sequence directly, it is already in mRNA form — no conversion needed.' : state.strand === 'sense' ? '<strong>Your coding strand</strong> has the same letter order as the mRNA, so we simply replaced every T with U (the RNA version of that letter).' : '<strong>Your template strand</strong> is the one the cell actually reads. Each base is matched to its complement: A→U, T→A, G→C, C→G. This produces the mRNA.'}</p>
+      <p class="text-sm text-slate-300 leading-relaxed"><i data-lucide="info" class="w-4 h-4 inline text-cyan-400 mr-1"></i> <strong> —What is transcription?</strong> Think of DNA as a master recipe book stored safely in a vault (the cell nucleus). Transcription is the process of copying one recipe onto a slip of paper (mRNA) that can be carried out to the kitchen (ribosome) where the protein is actually made.</p>
+      <p class="text-sm text-slate-400 mt-2">${state.type === 'RNA' ? 'Since you provided an RNA sequence directly, it is already in mRNA form no conversion needed.' : state.strand === 'sense' ? '<strong>Your coding strand</strong> has the same letter order as the mRNA, so we simply replaced every T with U (the RNA version of that letter).' : '<strong>Your template strand</strong> is the one the cell actually reads. Each base is matched to its complement: A→U, T→A, G→C, C→G. This produces the mRNA.'}</p>
     </div>
   `);
 
